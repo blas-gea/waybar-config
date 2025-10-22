@@ -1,0 +1,87 @@
+{
+    "group/resources": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory",
+            "network"
+        ]
+    },
+    "group/system": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "children-class": "not-power",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/power",
+            "custom/reboot"
+        ]
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "{}%   ",
+        "max-length": "3",
+        "on-click": "foot btop"
+    },
+    "memory": {
+        "interval": 5,
+        "format": "{used:0.1f}G/{total:0.1f}G   ",
+        "on-click": "foot btop"
+    },
+    "network": {
+        "format-wifi": " {bandwidthDownBits}",
+        "format-ethernet": " {bandwidthDownBits}",
+        "format-disconnected": "󰤮 No Network",
+        "interval": 5,
+        "tooltip": false,
+        "on-click": "foot btop"
+    },
+    "clock": {
+        "format": "{:%A %d %B - [%I:%M %p]}",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "scroll-step": 5,
+        "max-volume": 150,
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-icons": [
+            "",
+            "",
+            " "
+        ],
+        "nospacing": 1,
+        "format-muted": " ",
+        "on-click": "pavucontrol",
+        "tooltip": false
+    },
+    "bluetooth": {
+        "controller": "controller1",
+        "format": "",
+        "format-disabled": "",
+        "format-connected": " {num_connections}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "custom/reboot": {
+        "format": "󰜉",
+        "tooltip": false,
+        "on-click": "reboot"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "poweroff"
+    }
+}
